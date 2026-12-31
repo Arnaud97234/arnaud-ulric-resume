@@ -135,3 +135,53 @@
   padding-left: 18px;
   margin-top: 10px;
 }
+
+@media (max-width: 1023px) {
+  /* 2. Stack sidebar (left) and code pane (right) vertically instead of side by side */
+  #vsCodeBox {
+    flex-direction: column;
+  }
+
+  /* 1 + 2. Children fill the stacked column; nothing is forced to max-content width */
+  .leftBox {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .rightBox {
+    min-width: 0;
+    width: 100%;
+  }
+
+  /* 3. Tab no longer clips "experience.ts" (103px text in the fixed 100px box) */
+  .tab {
+    width: auto;
+  }
+
+  /* 4. Code pane spans the column; long lines scroll inside the pane, not the page */
+  .code {
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+  }
+
+  /* 4. Keep line numbers visible: shift them fully inside the 45px left padding
+     (desktop -48px left them starting 3px outside the pane, where they were clipped) */
+  .code p::before {
+    transform: translateX(-45px);
+  }
+
+  /* 5. Expertise/diploma lists wrap their text instead of pushing width */
+  .expertiseElem,
+  .diplomasList {
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+}
+
+@media (max-width: 1023px) {
+  /* 6. PDF download button meets the 44px touch-target guideline (was 37px) */
+  .pdfButton {
+    min-height: 44px;
+  }
+}

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { pdf } from "@react-pdf/renderer";
 import ExperiencePDF from "./Pdf";
 import { Button } from "@mui/material";
+import styles from "../../../styles/resume.module.css";
 import { faCloudArrowDown } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
@@ -40,6 +41,7 @@ export default function DownloadResumeButton({ experienceData, profileData }) {
       onClick={handleDownload}
       disabled={loading}
       variant="contained"
+      className={styles.pdfButton}
       style={{ alignSelf: "center", width: 100, marginTop: 30, marginBottom: 30 }}
     >
       {loading ? (
