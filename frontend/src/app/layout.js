@@ -12,7 +12,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body style={{ height: "100vh" }}>
+      <body>
         <StoreProvider>
           <Header />
 
