@@ -81,3 +81,22 @@ hr.dashed {
     transform: translateY(0);
   }
 }
+
+@media (max-width: 1023px) {
+  #infoBox {
+    min-width: 0;
+    width: 100%;
+  }
+
+  #infoBox > div {
+    flex-wrap: wrap;
+  }
+
+  .infos {
+    min-width: 0;
+  }
+
+  .infos li {
+    overflow-wrap: anywhere;
+  }
+}

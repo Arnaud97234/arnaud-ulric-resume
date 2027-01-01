@@ -65,3 +65,13 @@
   border-top-left-radius: 12px;
   border-top-right-radius: 12px;
 }
+
+@media (max-width: 1023px) {
+  .footer {
+    width: auto;
+  }
+
+  .footer a span {
+    visibility: visible;
+  }
+}

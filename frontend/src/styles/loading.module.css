@@ -21,3 +21,13 @@
     transform: rotate(360deg);
   }
 }
+
+.loadingBox {
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .loadingBox {
+    min-width: 620px;
+  }
+}
