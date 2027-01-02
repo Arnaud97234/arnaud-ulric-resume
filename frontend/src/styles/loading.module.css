@@ -23,11 +23,11 @@
 }
 
 .loadingBox {
-  min-width: 0;
+  min-width: 620px;
 }
 
-@media (min-width: 1024px) {
+@media (max-width: 1023px) {
   .loadingBox {
-    min-width: 620px;
+    min-width: 0;
   }
 }

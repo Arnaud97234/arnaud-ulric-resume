@@ -82,7 +82,8 @@
   color: white;
   border-top: solid 1px var(--color-border-dark);
   padding: 20px;
-  padding-left: 45px;
+  --code-gutter: 45px;
+  padding-left: var(--code-gutter);
   counter-reset: line;
   overflow-y: auto;
   height: 100%;
@@ -153,9 +154,10 @@
     width: 100%;
   }
 
-  /* 3. Tab no longer clips "experience.ts" (103px text in the fixed 100px box) */
+  /* 3. Tab no longer clips "experience.ts" (103px text in the fixed 100px box);
+     fit-content, not auto — auto would stretch the tab across the stacked pane */
   .tab {
-    width: auto;
+    width: fit-content;
   }
 
   /* 4. Code pane spans the column; long lines scroll inside the pane, not the page */
@@ -168,7 +170,7 @@
   /* 4. Keep line numbers visible: shift them fully inside the 45px left padding
      (desktop -48px left them starting 3px outside the pane, where they were clipped) */
   .code p::before {
-    transform: translateX(-45px);
+    transform: translateX(calc(-1 * var(--code-gutter)));
   }
 
   /* 5. Expertise/diploma lists wrap their text instead of pushing width */
@@ -177,9 +179,7 @@
     min-width: 0;
     overflow-wrap: break-word;
   }
-}
 
-@media (max-width: 1023px) {
   /* 6. PDF download button meets the 44px touch-target guideline (was 37px) */
   .pdfButton {
     min-height: 44px;
